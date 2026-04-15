@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家族グランピング旅のしおり｜ビジョングランピング山中湖 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --sage:       #7aab87;
+      --sage-dark:  #4d7a5a;
+      --cream:      #faf7f2;
+      --warm:       #f5ede0;
+      --peach:      #f2c4a0;
+      --orange:     #e8925a;
+      --brown:      #7a4e2d;
+      --deep:       #1e2d1f;
+      --text:       #3a3028;
+      --grey:       #888880;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-slow { opacity: 0; transform: translateY(20px); transition: opacity 1.2s ease 0.2s, transform 1.2s ease 0.2s; }
+    .reveal-slow.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════
+       COVER
+    ══════════════════════════ */
+    .cover {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .cover-bg {
+      position: absolute; inset: 0;
+      background: url('https://vision-glamping.com/yamanakako/img/stay/suite_slider1.jpg') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+    .cover-bg.loaded { transform: scale(1); }
+    .cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg,
+        rgba(10,25,12,0.68) 0%,
+        rgba(20,40,20,0.45) 50%,
+        rgba(80,50,20,0.35) 100%);
+    }
+    .cover-content {
+      position: relative; z-index: 2;
+      height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 0 28px;
+      text-align: center;
+    }
+    .cover-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 999px;
+      padding: 5px 20px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.3em;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 24px;
+    }
+    .cover-badge::before, .cover-badge::after {
+      content: '✦'; font-size: 8px; color: rgba(255,255,255,0.5);
+    }
+    .cover-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+    .cover-title {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(28px, 8vw, 44px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.45;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .cover-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.15em;
+      margin-bottom: 44px;
+    }
+    .cover-date-pill {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 12px 30px;
+    }
+    .cover-date-text {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: 0.08em;
+    }
+    .cover-date-sep { color: rgba(255,255,255,0.35); }
+    .cover-date-guests {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.1em;
+    }
+    .cover-scroll-btn {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 9px; letter-spacing: 0.25em;
+      cursor: pointer; z-index: 3;
+    }
+    .cover-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.55), transparent);
+      animation: lineAnim 1.8s ease-in-out infinite;
+    }
+    @keyframes lineAnim { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+    /* ══════════════════════════
+       PHOTO STRIP intro
+    ══════════════════════════ */
+    .photo-intro {
+      background: var(--deep);
+      padding: 56px 0 0;
+    }
+    .intro-text-block {
+      max-width: 640px; margin: 0 auto;
+      padding: 0 28px 48px;
+      text-align: center;
+    }
+    .intro-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-bottom: 14px;
+    }
+    .intro-title {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(22px,5vw,30px);
+      color: #fff; font-weight: 600;
+      line-height: 1.6; letter-spacing: 0.07em;
+      margin-bottom: 18px;
+    }
+    .intro-body {
+      font-size: 13px; color: rgba(255,255,255,0.6);
+      line-height: 1.9; max-width: 480px; margin: 0 auto;
+    }
+
+    /* Horizontal scroll strip */
+    .photo-strip-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      display: flex; gap: 4px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .photo-strip-wrap::-webkit-scrollbar { display: none; }
+    .strip-img {
+      flex: 0 0 72vw; max-width: 340px;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      scroll-snap-align: start;
+      display: block;
+    }
+    .strip-img:first-child { margin-left: 28px; }
+    .strip-img:last-child  { margin-right: 28px; }
+
+    /* ══════════════════════════
+       PHOTO COMPOSITE (polaroid inset)
+    ══════════════════════════ */
+    .comp-wrap {
+      position: relative; overflow: hidden;
+    }
+    .comp-wrap .comp-main {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      display: block; filter: brightness(0.82);
+      transition: filter 0.4s;
+    }
+    .comp-wrap:hover .comp-main { filter: brightness(0.9); }
+    .comp-wrap .comp-inset {
+      position: absolute;
+      bottom: 18px; right: 16px;
+      width: 42%; aspect-ratio: 3/4;
+      object-fit: cover;
+      border: 3px solid #fff;
+      border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+      transform: rotate(2.8deg);
+      z-index: 2;
+      transition: transform 0.4s;
+    }
+    .comp-wrap:hover .comp-inset { transform: rotate(1.5deg) scale(1.02); }
+    .comp-wrap .comp-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,25,12,0.82) 0%, transparent 50%);
+      pointer-events: none; z-index: 1;
+    }
+    .comp-wrap .comp-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 22px 22px 24px; color: #fff; z-index: 3;
+    }
+    .comp-tag {
+      display: inline-block;
+      background: rgba(122,171,135,0.75);
+      border-radius: 999px; padding: 3px 12px;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-family: 'Cormorant Garamond',serif; margin-bottom: 8px;
+    }
+    .comp-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: 18px; font-weight: 600; line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .comp-desc { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+
+    /* バナナボートカード */
+    .banana-card { position: relative; overflow: hidden; margin-top: 3px; }
+    .banana-card img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+      filter: brightness(0.85);
+    }
+    .banana-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,10,0.88) 0%, transparent 55%);
+    }
+    .banana-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 24px 28px; color: #fff;
+    }
+
+    /* 無料オプション */
+    .free-opts-section {
+      background: rgba(255,255,255,0.05);
+      margin-top: 3px;
+      padding: 28px 24px 32px;
+    }
+    .free-opts-title {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 14px; text-align: center;
+    }
+    .free-opts-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .free-opt-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .free-opt-icon { font-size: 22px; }
+    .free-opt-name { font-size: 12.5px; color: rgba(255,255,255,0.85); line-height: 1.4; }
+    .free-opt-badge {
+      display: inline-block; margin-top: 4px;
+      background: rgba(122,171,135,0.5); color: #fff;
+      font-size: 9px; padding: 1px 8px; border-radius: 999px;
+    }
+
+    /* ══════════════════════════
+       BOOKING SUMMARY
+    ══════════════════════════ */
+    .summary-section { background: var(--cream); padding: 64px 0; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--sage-dark); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(20px,5vw,26px); font-weight: 600;
+      color: var(--deep); line-height: 1.55; letter-spacing: 0.07em;
+      margin-bottom: 28px;
+    }
+    .section-title::after {
+      content:''; display:block; width:32px; height:2px;
+      background: var(--sage); margin-top:12px;
+    }
+    .summary-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    @media(max-width:480px){ .summary-cards{grid-template-columns:1fr;} }
+    .s-card {
+      background: #fff; border-radius: 14px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--sage);
+    }
+    .s-card.full { grid-column: 1/-1; }
+    .s-card-label {
+      font-size: 9px; letter-spacing: 0.22em;
+      color: var(--sage-dark); text-transform: uppercase;
+      font-family: 'Cormorant Garamond',serif; margin-bottom: 6px;
+    }
+    .s-card-val {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: 15px; color: var(--deep); line-height: 1.6;
+    }
+    .s-card-val small {
+      font-size: 11.5px; color: var(--grey);
+      font-family: 'Noto Sans JP',sans-serif; font-weight:300;
+    }
+
+    /* ══════════════════════════
+       SUITE ROOM — full bleed
+    ══════════════════════════ */
+    .suite-section { background: var(--deep); }
+    .suite-hero {
+      position: relative; height: 55vw; min-height: 300px; max-height: 520px;
+      overflow: hidden;
+    }
+    .suite-hero img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; filter: brightness(0.88);
+    }
+    .suite-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,25,12,0.75) 0%, transparent 55%);
+    }
+    .suite-hero-text {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 28px 28px 32px;
+      color: #fff;
+    }
+    .suite-hero-label {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-bottom: 6px;
+    }
+    .suite-hero-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: clamp(20px,5.5vw,28px); font-weight: 600;
+      line-height: 1.5; letter-spacing: 0.07em;
+    }
+    /* Suite gallery grid */
+    .suite-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 3px;
+      background: var(--deep);
+    }
+    .suite-gallery img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      display: block; filter: brightness(0.93);
+      transition: filter 0.3s;
+    }
+    .suite-gallery img:hover { filter: brightness(1); }
+    .suite-gallery .wide { grid-column: 1/-1; aspect-ratio: 16/9; }
+    /* Suite features list */
+    .suite-features {
+      padding: 36px 28px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    @media(max-width:400px){ .suite-features{grid-template-columns:1fr;} }
+    .sf-item { display: flex; align-items: flex-start; gap: 12px; }
+    .sf-icon { font-size: 26px; flex-shrink: 0; line-height:1; margin-top:2px; }
+    .sf-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: 13px; color: #fff; margin-bottom: 3px;
+    }
+    .sf-desc { font-size: 11.5px; color: rgba(255,255,255,0.55); line-height:1.65; }
+
+    /* ══════════════════════════
+       EXPERIENCE — full photos
+    ══════════════════════════ */
+    .exp-section { background: var(--cream); }
+    .exp-card {
+      position: relative; overflow: hidden;
+      margin-bottom: 3px;
+    }
+    .exp-card img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .exp-card:hover img { transform: scale(1.03); }
+    .exp-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,25,12,0.80) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .exp-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 22px 22px 26px;
+      color: #fff;
+    }
+    .exp-card-tag {
+      display: inline-block;
+      background: rgba(122,171,135,0.75);
+      border-radius: 999px; padding: 2px 12px;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-family: 'Cormorant Garamond',serif;
+      margin-bottom: 7px;
+    }
+    .exp-card-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: 17px; font-weight:600; line-height:1.4; letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .exp-card-desc { font-size: 11.5px; color: rgba(255,255,255,0.75); line-height:1.65; }
+    .exp-2col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    }
+    .exp-2col .exp-card img { aspect-ratio: 1/1; }
+
+    /* ══════════════════════════
+       MEAL
+    ══════════════════════════ */
+    .meal-section { background: var(--warm); padding: 0 0 60px; }
+    .meal-header {
+      position: relative; height: 46vw; min-height: 240px; max-height: 400px;
+      overflow: hidden; margin-bottom: 0;
+    }
+    .meal-header img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.82);
+    }
+    .meal-header-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(245,237,224,1) 100%);
+    }
+    .meal-header-text {
+      position: absolute; bottom: 24px; left: 0; right: 0;
+      padding: 0 28px;
+    }
+    .meal-cards-wrap { padding: 8px 24px 0; max-width: 680px; margin: 0 auto; }
+    .meal-card {
+      background: #fff; border-radius: 18px;
+      overflow: hidden; margin-bottom: 18px;
+      box-shadow: 0 3px 18px rgba(60,50,30,0.08);
+    }
+    .meal-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .meal-body { padding: 20px 22px; }
+    .meal-type {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--sage-dark); font-family: 'Cormorant Garamond',serif; margin-bottom: 6px;
+    }
+    .meal-name {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: 18px; color: var(--deep); margin-bottom: 14px;
+    }
+    .meal-items { display: flex; flex-direction: column; gap: 0; }
+    .meal-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 0; border-bottom: 1px dashed #ede9e0;
+      font-size: 13.5px; color: var(--text);
+    }
+    .meal-item:last-child { border-bottom: none; }
+    .meal-item-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--sage); flex-shrink: 0;
+    }
+    .meal-photo-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+      margin-top: 3px;
+    }
+    .meal-photo-row img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+    }
+    .choice-tag {
+      display: inline-block;
+      background: var(--orange); color: #fff;
+      font-size: 10px; padding: 2px 10px; border-radius: 999px;
+      margin-left: 8px; vertical-align: middle; letter-spacing: 0.05em;
+    }
+    .meal-note {
+      margin-top: 14px; padding: 12px 16px;
+      background: #f7f3ec; border-radius: 10px;
+      font-size: 12px; color: var(--grey); line-height: 1.7;
+    }
+
+    /* ══════════════════════════
+       OPTIONS  — big visual
+    ══════════════════════════ */
+    .option-section { background: var(--deep); padding: 0 0 60px; }
+    .option-section-header {
+      padding: 60px 28px 40px; text-align: center;
+    }
+    .opt-label {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 10px;
+    }
+    .opt-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: clamp(22px,5.5vw,28px); color: #fff;
+      font-weight: 600; letter-spacing: 0.07em;
+    }
+    .opt-title::after {
+      content:''; display:block; width:32px; height:2px;
+      background: rgba(255,255,255,0.25); margin: 14px auto 0;
+    }
+    /* Campfire big card */
+    .opt-big-card { position: relative; overflow: hidden; margin-bottom: 3px; }
+    .opt-big-card img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+      filter: brightness(0.85);
+    }
+    .opt-big-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,10,0.88) 0%, transparent 55%);
+    }
+    .opt-big-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 24px 28px; color: #fff;
+    }
+    .opt-big-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,146,90,0.8);
+      border-radius: 999px; padding: 4px 14px;
+      font-size: 10px; letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .opt-big-title {
+      font-family: 'Shippori Mincho B1',serif;
+      font-size: 20px; font-weight: 600; letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+    .opt-big-desc { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+    .opt-items-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .opt-item-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 4px 14px;
+      font-size: 12px; color: rgba(255,255,255,0.85);
+    }
+    /* Campfire sub photos */
+    .opt-sub-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 3px;
+      margin-bottom: 3px;
+    }
+    .opt-sub-grid img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+      filter: brightness(0.88);
+    }
+    /* Fruit punch card */
+    .punch-card {
+      position: relative; overflow: hidden;
+      background: var(--deep);
+    }
+    .punch-card img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+      filter: brightness(0.85);
+    }
+    .punch-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,10,0.88) 0%, transparent 55%);
+    }
+    .punch-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 24px 28px; color: #fff;
+    }
+
+    /* ══════════════════════════
+       TIMELINE
+    ══════════════════════════ */
+    .timeline-section { background: var(--cream); padding: 64px 0; }
+    .tl-wrap { padding-left: 28px; position: relative; }
+    .tl-wrap::before {
+      content:''; position:absolute; left:7px; top:6px; bottom:6px;
+      width:2px; background:linear-gradient(to bottom,var(--sage),var(--peach));
+    }
+    .tl-item { position: relative; margin-bottom: 30px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position:absolute; left:-24px; top:3px;
+      width:16px; height:16px; border-radius:50%;
+      background:#fff; border:2.5px solid var(--sage);
+    }
+    .tl-dot.key { border-color:var(--orange); background:var(--peach); }
+    .tl-time {
+      font-size:11px; color:var(--sage-dark);
+      letter-spacing:0.12em; font-family:'Cormorant Garamond',serif; margin-bottom:3px;
+    }
+    .tl-title {
+      font-family:'Shippori Mincho B1',serif;
+      font-size:15px; color:var(--deep); margin-bottom:3px;
+    }
+    .tl-body { font-size:12.5px; color:var(--grey); line-height:1.7; }
+    .tl-photo {
+      margin-top:10px; border-radius:10px;
+      overflow:hidden; width:100%; aspect-ratio:16/9;
+    }
+    .tl-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .tl-day-sep {
+      font-family:'Shippori Mincho B1',serif; font-size:12px;
+      color:var(--sage-dark); letter-spacing:0.08em;
+      margin:32px 0 20px; padding-left:4px;
+    }
+
+    /* ══════════════════════════
+       PHOTO GALLERY (Instagram)
+    ══════════════════════════ */
+    .gallery-section { background: var(--deep); padding-bottom: 0; }
+    .gallery-header { padding: 56px 28px 32px; text-align:center; }
+    .gallery-label {
+      font-family:'Cormorant Garamond',serif;
+      font-size:10px; letter-spacing:0.35em; text-transform:uppercase;
+      color:rgba(255,255,255,0.4); margin-bottom:10px;
+    }
+    .gallery-title {
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(20px,5vw,26px); color:#fff; font-weight:600;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2px;
+    }
+    .ig-grid img {
+      width:100%; aspect-ratio:1/1; object-fit:cover; display:block;
+      filter:brightness(0.88) saturate(1.05);
+      transition: filter 0.3s;
+    }
+    .ig-grid img:hover { filter:brightness(1) saturate(1.1); }
+    .ig-grid .ig-wide {
+      grid-column: span 2; aspect-ratio: 2/1;
+    }
+
+    /* ══════════════════════════
+       PACK LIST
+    ══════════════════════════ */
+    .pack-section { background: var(--warm); padding: 64px 0; }
+    .pack-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:440px){ .pack-grid{grid-template-columns:1fr;} }
+    .pack-group {
+      background:#fff; border-radius:14px; padding:18px 18px 14px;
+    }
+    .pack-group-title {
+      font-size:11px; letter-spacing:0.15em; color:var(--sage-dark);
+      font-family:'Cormorant Garamond',serif; text-transform:uppercase;
+      margin-bottom:10px; display:flex; align-items:center; gap:6px;
+    }
+    .pack-list { list-style:none; }
+    .pack-list li {
+      font-size:13px; color:var(--text);
+      padding:5px 0; border-bottom:1px dashed #f0ece5;
+      display:flex; align-items:center; gap:8px;
+    }
+    .pack-list li:last-child { border-bottom:none; }
+    .pack-list li::before {
+      content:''; width:5px; height:5px; border-radius:50%;
+      background:var(--peach); flex-shrink:0;
+    }
+
+    /* ══════════════════════════
+       FOOTER
+    ══════════════════════════ */
+    .footer {
+      position:relative; overflow:hidden;
+      background:var(--deep);
+    }
+    .footer-bg {
+      position:absolute; inset:0;
+      background: url('https://vision-glamping.com/yamanakako/img/top/message/photospot.png?1217') center/cover no-repeat;
+      opacity:0.20;
+    }
+    .footer-content {
+      position:relative; z-index:2;
+      padding:64px 28px 72px; text-align:center;
+    }
+    .footer-title {
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(22px,6vw,32px); color:#fff;
+      font-weight:600; line-height:1.5; margin-bottom:10px;
+      letter-spacing:0.08em;
+    }
+    .footer-sub {
+      font-size:12px; color:rgba(255,255,255,0.5); letter-spacing:0.1em;
+    }
+    .footer-div {
+      width:40px; height:1px;
+      background:rgba(255,255,255,0.2); margin:22px auto;
+    }
+    .footer-detail {
+      font-size:11px; color:rgba(255,255,255,0.38);
+      line-height:1.9; letter-spacing:0.08em;
+    }
+    .footer-link {
+      display:inline-block; margin-top:24px;
+      padding:13px 32px;
+      border:1px solid rgba(255,255,255,0.35);
+      border-radius:999px; color:rgba(255,255,255,0.8);
+      font-size:11.5px; letter-spacing:0.14em;
+      text-decoration:none;
+    }
+
+    /* ── info note ── */
+    .info-note {
+      background:rgba(122,171,135,0.12);
+      border-left:3px solid var(--sage);
+      border-radius:0 10px 10px 0;
+      padding:14px 18px;
+      font-size:12.5px; color:var(--sage-dark);
+      line-height:1.75; margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ COVER ══ -->
+  <div class="cover">
+    <div class="cover-bg" id="coverBg"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <div class="cover-badge">Family Glamping 2026</div>
+      <p class="cover-eyebrow">Vision Glamping Resort — Yamanakako</p>
+      <h1 class="cover-title">
+        全室富士山ビュー<br>ビジョングランピング<br>山中湖
+      </h1>
+      <p class="cover-sub">スイートルーム — 露天風呂 &amp; プライベートサウナ付き</p>
+      <div class="cover-date-pill">
+        <span class="cover-date-text">2026年 5月9日(土)</span>
+        <span class="cover-date-sep">→</span>
+        <span class="cover-date-text">10日(日)</span>
+        <span class="cover-date-sep">｜</span>
+        <span class="cover-date-guests">家族4人</span>
+      </div>
+    </div>
+    <div class="cover-scroll-btn">
+      <div class="cover-scroll-line"></div>
+      scroll
+    </div>
+  </div>
+
+  <!-- ══ INTRO + PHOTO STRIP ══ -->
+  <section class="photo-intro">
+    <div class="intro-text-block reveal">
+      <p class="intro-label">Our Suite Room</p>
+      <h2 class="intro-title">8mドームテントの<br>プライベート空間</h2>
+      <p class="intro-body">
+        広大なドームテントにプライベートサウナ、人工温泉露天風呂、水風呂が完備。
+        他のゲストと一切接触しない完全プライベートな空間で、家族だけの贅沢な一夜を。
+      </p>
+    </div>
+    <div class="photo-strip-wrap reveal-slow">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/option/campfire-option5.jpg" alt="焚き火を囲む家族">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/stay/suite_slider1.jpg" alt="スイートルーム">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/stay/facility_slider2.jpg" alt="露天風呂">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/option/activity-option4.jpg" alt="手持ち花火">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/option/activity-option2.jpg" alt="富士山ビュー">
+      <img class="strip-img" src="https://vision-glamping.com/yamanakako/img/stay/suite_slider2.jpg" alt="スイートルーム内観">
+    </div>
+  </section>
+
+  <!-- ══ BOOKING SUMMARY ══ -->
+  <section class="summary-section">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Booking Details</p>
+        <h2 class="section-title">予約の詳細</h2>
+      </div>
+      <div class="summary-cards reveal">
+        <div class="s-card">
+          <div class="s-card-label">Check-in</div>
+          <div class="s-card-val">5月9日(土)<br><small>17:00 〜 22:00 受付</small></div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-label">Check-out</div>
+          <div class="s-card-val">5月10日(日)<br><small>10:00 まで</small></div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-label">Room</div>
+          <div class="s-card-val">スイートルーム<br><small>露天風呂・プライベートサウナ付き</small></div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-label">Guests</div>
+          <div class="s-card-val">家族4名<br><small>大人2名 ／ 中1・小1 各1名</small></div>
+        </div>
+        <div class="s-card full">
+          <div class="s-card-label">Plan</div>
+          <div class="s-card-val">ディナーリニューアル！選べる魚メニュー追加！定価プラン<br><small>夕食・朝食・オールインクルーシブ（無料ドリンク＆アイス）込み</small></div>
+        </div>
+      </div>
+      <div class="info-note reveal">
+        📍 山梨県南都留郡山中湖村 ／ 晴れた日は客室から富士山が一望できます
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SUITE EXPERIENCE ══ -->
+  <section class="suite-section">
+    <div class="suite-hero reveal">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/facility_slider1.jpg" alt="施設">
+      <div class="suite-hero-overlay"></div>
+      <div class="suite-hero-text">
+        <div class="suite-hero-label">Facilities</div>
+        <div class="suite-hero-title">プライベートが守られた<br>とっておきの空間</div>
+      </div>
+    </div>
+    <div class="suite-gallery reveal">
+      <img class="wide" src="https://vision-glamping.com/yamanakako/img/top/experience/vision-glamping-yamanakako-private-color.jpg" alt="プライベート空間">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/facility_slider3.jpg" alt="施設">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/facility_slider4.jpg" alt="施設">
+    </div>
+    <div class="suite-features reveal">
+      <div class="sf-item">
+        <div class="sf-icon">♨️</div>
+        <div>
+          <div class="sf-title">人工温泉 露天風呂</div>
+          <div class="sf-desc">空と星を見ながら<br>家族だけの湯時間</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <div class="sf-icon">🧖</div>
+        <div>
+          <div class="sf-title">プライベートサウナ</div>
+          <div class="sf-desc">好きな時間に使える<br>専用サウナ</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <div class="sf-icon">🏔️</div>
+        <div>
+          <div class="sf-title">富士山麓の水風呂</div>
+          <div class="sf-desc">澄んだ伏流水で<br>本格的にととのう</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <div class="sf-icon">🍹</div>
+        <div>
+          <div class="sf-title">オールインクルーシブ</div>
+          <div class="sf-desc">ドリンク＆アイスが<br>追加料金なし</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE — SAUNA/RELAX ══ -->
+  <section class="exp-section">
+    <!-- サウナ: 施設写真メイン＋くつろぐ人物インセット -->
+    <div class="comp-wrap reveal">
+      <img class="comp-main" src="https://vision-glamping.com/yamanakako/img/top/experience/vision-glamping-yamanakako-relax-color.jpg" alt="サウナ">
+      <img class="comp-inset" src="https://vision-glamping.com/yamanakako/img/option/campfire-option5.jpg" alt="くつろぐ人たち">
+      <div class="comp-overlay"></div>
+      <div class="comp-body">
+        <span class="comp-tag">Private Sauna</span>
+        <div class="comp-title">サウナで、ととのう。</div>
+        <div class="comp-desc">テントサウナ→水風呂→露天風呂へ。誰にも邪魔されない家族だけのサウナタイム。</div>
+      </div>
+    </div>
+    <div class="exp-2col reveal">
+      <!-- 露天風呂: 施設写真メイン＋富士山写真インセット -->
+      <div class="comp-wrap" style="overflow:hidden;">
+        <img class="comp-main" style="aspect-ratio:1/1;" src="https://vision-glamping.com/yamanakako/img/stay/facility_slider2.jpg" alt="露天風呂">
+        <img class="comp-inset" style="width:36%; aspect-ratio:4/3; transform:rotate(-2.5deg); bottom:14px; right:12px;" src="https://vision-glamping.com/yamanakako/img/stay/facility_slider4.jpg" alt="サウナと露天風呂全景">
+        <div class="comp-overlay"></div>
+        <div class="comp-body">
+          <span class="comp-tag">Open-air Bath</span>
+          <div class="comp-title" style="font-size:15px;">露天風呂</div>
+        </div>
+      </div>
+      <!-- 富士山: 湖畔写真メイン＋ポラロイド風インセット -->
+      <div class="comp-wrap" style="overflow:hidden;">
+        <img class="comp-main" style="aspect-ratio:1/1;" src="https://vision-glamping.com/yamanakako/img/option/activity-option1.jpg" alt="富士山の景色">
+        <img class="comp-inset" style="width:36%; aspect-ratio:3/4; transform:rotate(-1.5deg); bottom:14px; right:12px;" src="https://vision-glamping.com/yamanakako/img/option/activity-option2.jpg" alt="ポラロイド富士山">
+        <div class="comp-overlay"></div>
+        <div class="comp-body">
+          <span class="comp-tag">Mt. Fuji View</span>
+          <div class="comp-title" style="font-size:15px;">富士山の景色</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MEAL ══ -->
+  <section class="meal-section">
+    <div class="meal-header">
+      <img src="https://vision-glamping.com/yamanakako/img/food/rotondo.jpg" alt="ロトンド">
+      <div class="meal-header-overlay"></div>
+      <div class="meal-header-text">
+        <p class="section-label" style="color:rgba(255,255,255,0.6);">Dining</p>
+        <h2 class="section-title" style="color:#fff; margin-bottom:0;">お食事のご案内</h2>
+      </div>
+    </div>
+    <div class="meal-cards-wrap">
+      <!-- DINNER -->
+      <div class="meal-card reveal">
+        <img class="meal-photo" src="https://vision-glamping.com/yamanakako/img/food/dinner12.jpg" alt="夕食">
+        <div class="meal-photo-row">
+          <img src="https://vision-glamping.com/yamanakako/img/food/dinner1.jpg" alt="肉グリル">
+          <img src="https://vision-glamping.com/yamanakako/img/food/dinner11.jpg" alt="魚グリル">
+        </div>
+        <div class="meal-body">
+          <div class="meal-type">Dinner — Italian Grill</div>
+          <div class="meal-name">イタリアングリル（夕食）</div>
+          <div class="meal-items">
+            <div class="meal-item">
+              <div class="meal-item-dot"></div>
+              🥩 肉プレート<span class="choice-tag">選択制</span>
+            </div>
+            <div style="padding:4px 0 10px 17px; font-size:12.5px; color:var(--grey);">
+              AKポーク骨付きロース・ワイン牛の6種肉グリル
+            </div>
+            <div class="meal-item">
+              <div class="meal-item-dot"></div>
+              🐟 魚プレート<span class="choice-tag">選択制</span>
+            </div>
+            <div style="padding:4px 0 0 17px; font-size:12.5px; color:var(--grey);">
+              帆立・蛤・ワイン鱒・海老のイタリアングリル
+            </div>
+          </div>
+          <div class="meal-note">✏️ 肉か魚、それぞれ好みに合わせて選べます。当日のお楽しみ！</div>
+        </div>
+      </div>
+      <!-- BREAKFAST -->
+      <div class="meal-card reveal">
+        <img class="meal-photo" src="https://vision-glamping.com/yamanakako/img/food/morning1.jpg" alt="朝食">
+        <div class="meal-body">
+          <div class="meal-type">Breakfast</div>
+          <div class="meal-name">朝食セット</div>
+          <div class="meal-items">
+            <div class="meal-item"><div class="meal-item-dot"></div>ホットサンド</div>
+            <div class="meal-item"><div class="meal-item-dot"></div>季節のドリンク</div>
+            <div class="meal-item"><div class="meal-item-dot"></div>サラダ</div>
+            <div class="meal-item"><div class="meal-item-dot"></div>コーヒー</div>
+          </div>
+          <div class="meal-note">🌅 チェックアウト10時なので、のんびり朝時間を満喫できます。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OPTIONS ══ -->
+  <section class="option-section">
+    <div class="option-section-header reveal">
+      <p class="opt-label">Add-on Options</p>
+      <h2 class="opt-title">追加オプション</h2>
+    </div>
+
+    <!-- ① 焚き火満喫セット: 炎写真メイン＋人物くつろぎインセット -->
+    <div class="comp-wrap reveal">
+      <img class="comp-main" src="https://vision-glamping.com/yamanakako/img/option/campfire-option1.jpg" alt="虹色焚き火">
+      <img class="comp-inset" src="https://vision-glamping.com/yamanakako/img/option/campfire-option5.jpg" alt="焚き火を囲む人たち">
+      <div class="comp-overlay"></div>
+      <div class="comp-body">
+        <span class="comp-tag" style="background:rgba(232,146,90,0.8);">🔥 Campfire Set × 1</span>
+        <div class="comp-title">焚き火満喫セット</div>
+        <div class="comp-desc">カラフルな炎が幻想的に輝く虹色焚き火。マシュマロ＆やきいもも一緒に楽しもう。</div>
+        <div class="opt-items-row" style="margin-top:10px;">
+          <span class="opt-item-pill">🌈 虹色焚き火</span>
+          <span class="opt-item-pill">🍡 マシュマロ × 2</span>
+          <span class="opt-item-pill">🍠 やきいも × 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="opt-sub-grid reveal">
+      <img src="https://vision-glamping.com/yamanakako/img/option/campfire-option2.jpg" alt="焚き火の炎">
+      <img src="https://vision-glamping.com/yamanakako/img/option/campfire-option3.jpg" alt="マシュマロ">
+      <img src="https://vision-glamping.com/yamanakako/img/option/activity-option4.jpg" alt="手持ち花火">
+    </div>
+
+    <!-- ② 噴水フルーツポンチ -->
+    <div class="comp-wrap reveal" style="margin-top:3px;">
+      <img class="comp-main" src="https://vision-glamping.com/yamanakako/img/option/foodoption-thumbnail-sweet1.jpg" alt="噴水フルーツポンチ">
+      <img class="comp-inset" src="https://vision-glamping.com/yamanakako/img/option/campfire-option6.jpg" alt="くつろぐ人たち">
+      <div class="comp-overlay"></div>
+      <div class="comp-body">
+        <span class="comp-tag" style="background:rgba(232,146,90,0.8);">🍹 Fruit Punch × 2</span>
+        <div class="comp-title">噴水フルーツポンチ</div>
+        <div class="comp-desc">サイダーが噴水のように噴き上がる！？フォト映え確定の特別な一品。2セットでみんなでシェア。</div>
+        <div class="opt-items-row" style="margin-top:10px;">
+          <span class="opt-item-pill">✨ 噴水演出</span>
+          <span class="opt-item-pill">🍓 フルーツたっぷり</span>
+          <span class="opt-item-pill">📸 写真必須</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ バナナボート: 乗船人物写真メイン＋湖・富士山インセット -->
+    <div class="comp-wrap reveal" style="margin-top:3px;">
+      <img class="comp-main" src="https://vision-glamping.com/yamanakako/img/cp/lakeActivities/card2.jpg" alt="バナナボートで笑顔">
+      <img class="comp-inset" src="https://vision-glamping.com/yamanakako/img/option/activity-option1.jpg" alt="山中湖と富士山">
+      <div class="comp-overlay"></div>
+      <div class="comp-body">
+        <span class="comp-tag" style="background:rgba(50,130,200,0.8);">🍌 Banana Boat</span>
+        <div class="comp-title">バナナボート</div>
+        <div class="comp-desc">山中湖を疾走するウォーターアクティビティ！富士山を眺めながら家族みんなで大興奮。5月〜10月開催。</div>
+        <div class="opt-items-row" style="margin-top:10px;">
+          <span class="opt-item-pill">🌊 山中湖で体験</span>
+          <span class="opt-item-pill">🏔️ 富士山ビュー</span>
+          <span class="opt-item-pill">👨‍👩‍👧‍👦 家族で乗れる</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 無料オプション -->
+    <div class="free-opts-section reveal">
+      <p class="free-opts-title">Free Options — 無料で使えるオプション</p>
+      <div class="free-opts-grid">
+        <div class="free-opt-item">
+          <div class="free-opt-icon">👘</div>
+          <div>
+            <div class="free-opt-name">ルームウェア</div>
+            <span class="free-opt-badge">無料</span>
+          </div>
+        </div>
+        <div class="free-opt-item">
+          <div class="free-opt-icon">🧢</div>
+          <div>
+            <div class="free-opt-name">サウナハット</div>
+            <span class="free-opt-badge">無料</span>
+          </div>
+        </div>
+        <div class="free-opt-item">
+          <div class="free-opt-icon">🍹</div>
+          <div>
+            <div class="free-opt-name">フリードリンク</div>
+            <span class="free-opt-badge">無料</span>
+          </div>
+        </div>
+        <div class="free-opt-item">
+          <div class="free-opt-icon">🍦</div>
+          <div>
+            <div class="free-opt-name">アイスクリーム</div>
+            <span class="free-opt-badge">無料</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TIMELINE ══ -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Schedule</p>
+        <h2 class="section-title">当日のながれ</h2>
+      </div>
+
+      <div class="tl-day-sep reveal">─── 5月9日(土) ───</div>
+      <div class="tl-wrap">
+        <div class="tl-item reveal">
+          <div class="tl-dot key"></div>
+          <div class="tl-time">17:00 〜 22:00</div>
+          <div class="tl-title">🏕️ チェックイン</div>
+          <div class="tl-body">フロントで受付。まず富士山の景色をチェック！</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-time">チェックイン後</div>
+          <div class="tl-title">🧖 サウナ＆露天風呂</div>
+          <div class="tl-body">プライベートサウナ→水風呂→露天風呂のロウリュを体験。ととのう！</div>
+          <div class="tl-photo">
+            <img src="https://vision-glamping.com/yamanakako/img/top/experience/vision-glamping-yamanakako-relax-color.jpg" alt="サウナ">
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot key"></div>
+          <div class="tl-time">翌朝 or 午後（要予約）</div>
+          <div class="tl-title">🍌 バナナボート</div>
+          <div class="tl-body">山中湖で富士山を眺めながら大興奮のウォーターアクティビティ！5〜10月限定、事前予約が必要。</div>
+          <div class="tl-photo">
+            <img src="https://vision-glamping.com/yamanakako/img/cp/lakeActivities/card2.jpg" alt="バナナボート">
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot key"></div>
+          <div class="tl-time">夕食時間</div>
+          <div class="tl-title">🍽️ ディナー（イタリアングリル）</div>
+          <div class="tl-body">肉か魚、どちらにする？家族それぞれ好みで注文しよう。</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot key"></div>
+          <div class="tl-time">ディナー後 〜 夜</div>
+          <div class="tl-title">🔥 虹色焚き火＆噴水フルーツポンチ</div>
+          <div class="tl-body">カラフルな炎を囲みながらマシュマロ＆やきいも。フルーツポンチで写真タイムも！</div>
+          <div class="tl-photo">
+            <img src="https://vision-glamping.com/yamanakako/img/option/campfire-option5.jpg" alt="焚き火">
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-time">夜</div>
+          <div class="tl-title">🍹 オールインクルーシブ自由時間</div>
+          <div class="tl-body">無料ドリンク＆アイスでのんびりと。星空も楽しんで。</div>
+        </div>
+      </div>
+
+      <div class="tl-day-sep reveal">─── 5月10日(日) ───</div>
+      <div class="tl-wrap">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-time">朝</div>
+          <div class="tl-title">☀️ 朝食（ホットサンドセット）</div>
+          <div class="tl-body">爽やかな朝の空気の中でホットサンド＆コーヒー。</div>
+          <div class="tl-photo">
+            <img src="https://vision-glamping.com/yamanakako/img/food/morning1.jpg" alt="朝食">
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-time">朝食後</div>
+          <div class="tl-title">🏔️ 最後の富士山ビューを満喫</div>
+          <div class="tl-body">晴れていれば絶景保証。写真を撮り忘れずに！</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot key"></div>
+          <div class="tl-time">10:00</div>
+          <div class="tl-title">🏠 チェックアウト</div>
+          <div class="tl-body">忘れ物チェックをしてから出発。素敵な思い出とともに帰宅！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PHOTO GALLERY ══ -->
+  <section class="gallery-section">
+    <div class="gallery-header reveal">
+      <p class="gallery-label">Facility Gallery</p>
+      <h2 class="gallery-title">施設フォトギャラリー</h2>
+    </div>
+    <div class="ig-grid reveal">
+      <img src="https://vision-glamping.com/yamanakako/img/option/campfire-option5.jpg" alt="焚き火を囲む人たち">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/suite_slider1.jpg" alt="">
+      <img src="https://vision-glamping.com/yamanakako/img/option/activity-option4.jpg" alt="手持ち花火">
+      <img class="ig-wide" src="https://vision-glamping.com/yamanakako/img/option/activity-option1.jpg" alt="山中湖からの富士山">
+      <img src="https://vision-glamping.com/yamanakako/img/option/activity-option5.jpg" alt="ウェイクボード">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/facility_slider2.jpg" alt="露天風呂">
+      <img src="https://vision-glamping.com/yamanakako/img/stay/suite_slider2.jpg" alt="">
+      <img src="https://vision-glamping.com/yamanakako/img/option/activity-option2.jpg" alt="ポラロイド富士山">
+      <img src="https://vision-glamping.com/yamanakako/img/option/campfire-option3.jpg" alt="マシュマロ">
+      <img class="ig-wide" src="https://vision-glamping.com/yamanakako/img/top/message/glamping_pc.png" alt="グランピング全景">
+      <img src="https://vision-glamping.com/yamanakako/img/food/dinner12.jpg" alt="ディナー">
+      <img src="https://vision-glamping.com/yamanakako/img/food/morning1.jpg" alt="朝食">
+      <img src="https://vision-glamping.com/yamanakako/img/food/icecream.jpg" alt="アイス">
+    </div>
+  </section>
+
+  <!-- ══ PACK LIST ══ -->
+  <section class="pack-section">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">What to bring</p>
+        <h2 class="section-title">持ち物チェックリスト</h2>
+      </div>
+      <div class="pack-grid reveal">
+        <div class="pack-group">
+          <div class="pack-group-title">👗 身の回り品</div>
+          <ul class="pack-list">
+            <li>着替え（翌日分）</li>
+            <li>パジャマ</li>
+            <li>靴下（サウナ用も）</li>
+            <li>サンダル</li>
+            <li>日焼け止め</li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <div class="pack-group-title">🧴 洗面・ケア</div>
+          <ul class="pack-list">
+            <li>洗顔・スキンケア</li>
+            <li>ヘアケア用品</li>
+            <li>メイク道具</li>
+            <li>常備薬</li>
+            <li>虫除け</li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <div class="pack-group-title">📱 カメラ・電子機器</div>
+          <ul class="pack-list">
+            <li>スマートフォン</li>
+            <li>充電ケーブル</li>
+            <li>モバイルバッテリー</li>
+            <li>イヤホン（車中）</li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <div class="pack-group-title">🎒 子どもグッズ</div>
+          <ul class="pack-list">
+            <li>お気に入りのおもちゃ</li>
+            <li>読み物・タブレット</li>
+            <li>羽織り物</li>
+            <li>スリッパ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-bg"></div>
+    <div class="footer-content">
+      <h2 class="footer-title">家族で、最高の一夜を。</h2>
+      <p class="footer-sub">Vision Glamping Resort Yamanakako</p>
+      <div class="footer-div"></div>
+      <p class="footer-detail">
+        2026年5月9日(土) チェックイン 17:00〜<br>
+        スイートルーム — 露天風呂 &amp; プライベートサウナ付き<br>
+        山梨県南都留郡山中湖村
+      </p>
+      <a class="footer-link" href="https://go-vision-glamping.reservation.jp/ja/hotels/yamanakako/plans/10068233?checkin_date=20260509&checkout_date=20260510&adults=3&child1=0&child2=1&child3=0&child4=0&child5=0&children=1&rooms=1&dayuseFlg=0&sort=1&dateUndecidedFlg=0" target="_blank">
+        予約詳細を確認 →
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Cover BG zoom on load
+    const bg = document.getElementById('coverBg');
+    if (bg) { setTimeout(() => bg.classList.add('loaded'), 100); }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.10 });
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
